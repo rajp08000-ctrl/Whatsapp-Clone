@@ -11,7 +11,7 @@ app.get('*', (req, res) => {
 })
 
 const port = process.env.PORT || 5001
-server.listen(port)
+server.listen(port, '0.0.0.0')
 
 io.on('connection', socket => {
   const id = socket.handshake.query.id
