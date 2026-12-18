@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: whatsapp-clone
+    runtime: node
+    plan: free
+    buildCommand: cd client && npm install && NODE_OPTIONS=--openssl-legacy-provider npm run build && cd ../server && npm install
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 16.20.2
+      - key: NODE_OPTIONS
+        value: --openssl-legacy-provider
+      - key: REACT_APP_SOCKET_URL
+        value: /

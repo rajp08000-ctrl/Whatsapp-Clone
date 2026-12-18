@@ -12,7 +12,7 @@ export function SocketProvider({ id, children }) {
 
   useEffect(() => {
     const newSocket = io(
-      'http://localhost:5000',
+      process.env.REACT_APP_SOCKET_URL || 'http://localhost:5001',
       { query: { id } }
     )
     setSocket(newSocket)
